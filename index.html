@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chai Culture - Premium instant chai tea premix inspired by royal Indian households. Launching soon.">
+    <title>Chai Culture | Brew the Royal Tradition</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --color-deep-brown: #2c1e1a;
+            --color-rich-brown: #4a332d;
+            --color-gold: #d4af37;
+            --color-gold-hover: #f2cf64;
+            --color-cream: #fdfcf5;
+            --font-heading: 'Cinzel Decorative', cursive;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            /* A subtle radial gradient creates depth and focus towards the center */
+            background: radial-gradient(circle at center, var(--color-rich-brown) 0%, var(--color-deep-brown) 80%);
+            color: var(--color-cream);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Optional: Subtle background pattern overlay for added texture */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='44' height='12' viewBox='0 0 44 12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 12v-2h24v2H20zm4-12v2h-4V0h4zm-4 2v2h4V2h-4zm-4 2V0h4v4h-4zm0 4v2h-4V6h4zm-4 2V6h4v4h-4zm0 4v-2h4v2H8zm4-4v2h-4V8h4zm20 2V8h4v2h-4zm4-2V6h4v4h-4zm0-4V2h4v4h-4zm4-4v2h-4V0h4zm0 4v2h-4V4h4zm0 4v2h-4V8h4zm4 4v-2h4v2h-4zm0-4V8h4v4h-4zM0 2v2h4V2H0zm4 4v2H0V6h4zm4 4v2H4v-2h4zm4 0v2H8v-2h4zm12 0v2h-4v-2h4zm4-8v2h-4V2h4zm-4-2h4v2h-4V0zm4 8v2h-4V8h4zm8 2v2h-4v-2h4zm4-2v2h-4V8h4z' fill='%2d1e1a' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* --- Main Container --- */
+        .container {
+            max-width: 600px;
+            width: 100%;
+            padding: 2rem;
+            /* A subtle border and shadow to lift the content */
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            background: rgba(44, 30, 26, 0.6); /* Semi-transparent background */
+            backdrop-filter: blur(5px);
+            border-radius: 8px;
+        }
+
+        /* --- Components --- */
+        
+        /* Logo Placeholder (Since image wasn't provided) */
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--color-gold);
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: inline-block;
+            border-bottom: 2px solid var(--color-gold);
+            padding-bottom: 10px;
+        }
+
+        /* Launching Soon Element */
+        .launch-badge {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--color-gold);
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        
+        /* Decorative lines around the badge */
+        .launch-badge::before, .launch-badge::after {
+            content: "";
+            display: inline-block;
+            width: 30px;
+            height: 1px;
+            background-color: var(--color-gold);
+            vertical-align: middle;
+            margin: 0 10px;
+            opacity: 0.6;
+        }
+
+        /* Typography */
+        h1.tagline {
+            font-family: var(--font-heading);
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, var(--color-cream), var(--color-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        /* --- Email Signup Form --- */
+        .signup-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 2.5rem;
+        }
+
+        .input-group {
+            position: relative;
+            width: 100%;
+        }
+
+        input[type="email"] {
+            width: 100%;
+            padding: 15px 20px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            background: transparent;
+            border: 2px solid rgba(212, 175, 55, 0.5);
+            color: var(--color-cream);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input[type="email"]::placeholder {
+            color: rgba(253, 252, 245, 0.6);
+        }
+
+        input[type="email"]:focus {
+            border-color: var(--color-gold);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-gold {
+            padding: 15px 30px;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background-color: var(--color-gold);
+            color: var(--color-deep-brown);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-gold:hover {
+            background-color: var(--color-gold-hover);
+            transform: translateY(-2px);
+        }
+        
+        /* Form success message hidden by default */
+        #form-feedback {
+            display: none;
+            color: var(--color-gold);
+            margin-top: -1rem;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        /* --- Social Icons --- */
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: auto; /* Pushes to bottom if container expands */
+        }
+
+        .social-link {
+            color: var(--color-cream);
+            font-size: 1.5rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+            opacity: 0.7;
+        }
+
+        .social-link:hover {
+            color: var(--color-gold);
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            h1.tagline {
+                font-size: 2.2rem;
+            }
+            p.description {
+                font-size: 1rem;
+            }
+            .container {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 2rem;
+            }
+            h1.tagline {
+                font-size: 1.8rem;
+            }
+            .launch-badge {
+                font-size: 0.75rem;
+                letter-spacing: 2px;
+            }
+            /* On very small screens, ensure the border lines don't break layout */
+            .launch-badge::before, .launch-badge::after {
+                width: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        <div class="logo">Chai Culture</div>
+
+        <div class="launch-badge">Launching Soon</div>
+
+        <h1 class="tagline">Brew the Royal Tradition</h1>
+        <p class="description">
+            Experience premium instant chai tea premix inspired by the recipes of royal Indian households. A luxurious escape in every cup.
+        </p>
+
+        <form class="signup-form" id="notifyForm">
+            <div class="input-group">
+                <input type="email" id="emailInput" placeholder="Enter your email address" required>
+            </div>
+            <button type="submit" class="btn-gold">Notify Me</button>
+        </form>
+        <div id="form-feedback">Thank you! You've been added to our exclusive list.</div>
+
+        <footer class="social-icons">
+            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        </footer>
+    </main>
+
+    <script>
+        document.getElementById('notifyForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent actual form submission page reload
+
+            const emailInput = document.getElementById('emailInput');
+            const feedback = document.getElementById('form-feedback');
+            const form = this;
+
+            // Basic validation check
+            if(emailInput.value && emailInput.checkValidity()) {
+                // Simulate loading state
+                const btn = form.querySelector('button');
+                const originalText = btn.innerText;
+                btn.innerText = 'Sending...';
+                btn.disabled = true;
+
+                // Simulate network request delay
+                setTimeout(() => {
+                    form.style.display = 'none'; // Hide form
+                    feedback.style.display = 'block'; // Show success message
+                    
+                    // Reset state (optional, for demo purposes)
+                    btn.innerText = originalText;
+                    btn.disabled = false;
+                    emailInput.value = '';
+                }, 1500);
+            }
+        });
+    </script>
+
+</body>
+</html>
